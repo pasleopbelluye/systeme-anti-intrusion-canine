@@ -2,7 +2,7 @@
 
 [Retour à la présentation](../README.md) · [Matériel](#matériel) · [Câblage](#câblage) · [Boîtier 3D](#boîtier-3d) · [Vérifications](#vérifications) · [Dépannage](#dépannage)
 
-Commence sur l’établi avec **un ESP32 et deux pistes audio**. Quand le radar et le son fonctionnent ensemble, monte-les dans le boîtier intégré ou sépare la détection et la diffusion pour les placer de part et d’autre de la porte.
+Commence sur l’établi avec **un ESP32 et deux pistes audio**. Une fois la chaîne vérifiée, consulte le montage à deux modules pour placer la détection et la diffusion de part et d’autre de la porte. [Guide mécanique de la révision 120 × 80 mm](revision-120x80/README.md)
 
 ## Matériel
 
@@ -112,7 +112,11 @@ void loop() {
 
 ## Boîtier 3D
 
-**Version Claude** · Un caisson acoustique en bas, un tiroir électronique démontable en haut et un berceau radar derrière la façade. Le modèle permet de changer une carte sans réimprimer le corps.
+La révision actuelle utilise un **tiroir audio pour protoboard 120 × 80 mm** et une **boîte Diall pour le radar**. [Voir les modèles, les STL et le montage](revision-120x80/README.md)
+
+### Version intégrée antérieure
+
+**Modèle Claude** · Un caisson acoustique en bas, un tiroir électronique démontable en haut et un berceau radar derrière la façade. Le modèle permet de changer une carte sans réimprimer le corps.
 
 ![Vue éclatée montrant le tiroir électronique, le berceau du radar, le corps et la grille](02_vue_eclatee.png)
 
@@ -130,9 +134,9 @@ void loop() {
 
 [Vue avant](01_ensemble.png) · [Vue arrière](01b_ensemble_arriere.png) · [Coupe longitudinale](03_coupe_longitudinale_x0.png) · [Coupe du plateau électronique](04_coupe_plateau_electronique.png)
 
-### Variante à deux boîtiers
+### Liaison entre les deux modules
 
-Si la porte gêne le radar, place un **ESP32 et le LD2410C** côté extérieur sous abri. Garde le lecteur, l’ampli et le haut-parleur côté intérieur avec le second ESP32. Valide les deux cartes côte à côte sur le même canal ESP-NOW, avec un journal d’envoi et de réception, puis recommence aux emplacements réels, porte fermée. Le boîtier publié ici est le **modèle intégré**. Pour le module extérieur, prévois un boîtier plastique séparé qui protège la batterie et laisse le radar dégagé. L’exemple Arduino ci-dessus couvre le montage filaire à un ESP32. [Exemples ESP-NOW d’Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/espnow.html)
+Le module extérieur regroupe le LD2410C, un ESP32 et la batterie. Le module intérieur regroupe le second ESP32 et la chaîne audio. Le programme plus haut couvre l’essai filaire avec une seule carte. Pour la variante radio, valider l’envoi et la réception sur le même canal ESP-NOW, d’abord sur l’établi puis aux emplacements réels, porte fermée. [Montage extérieur Diall](revision-120x80/README.md#monter-le-radar-extérieur) · [Exemples ESP-NOW d’Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/espnow.html)
 
 ## Vérifications
 

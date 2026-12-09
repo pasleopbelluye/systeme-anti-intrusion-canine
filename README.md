@@ -1,12 +1,14 @@
 <div align="center">
 
-![S.A.I.C. — Système anti-intrusion canine](Banniere_SAIC.png)
+<img src="Banniere_SAIC.png" width="440" alt="S.A.I.C. — Système anti-intrusion canine">
 
 **Un radar détecte une approche. Derrière la porte, on entend un chien réagir.**
 
-[Découvrir](#découvrir) · [Fabriquer](fabrication/README.md) · [Explorer le boîtier 3D](#boîtier-3d) · [Dépanner](fabrication/README.md#dépannage)
+**[Commencer le montage](fabrication/README.md#matériel)** · [Télécharger les pièces 3D](fabrication/revision-120x80/README.md#fichiers-3d) · [Dépanner](fabrication/README.md#dépannage)
 
 </div>
+
+![Révision mécanique du S.A.I.C. avec le tiroir audio et le module radar séparé](fabrication/revision-120x80/apercu-deux-modules.jpg)
 
 ## Découvrir
 
@@ -18,17 +20,14 @@ Le S.A.I.C. est un dispositif de **dissuasion sonore** pour une entrée. Le rada
 
 ## Fabriquer
 
-Le **montage à un ESP32** permet d’essayer le radar, le lecteur et le haut-parleur sur l’établi. Lorsque la porte atténue la détection, la variante **à deux boîtiers** place le radar dehors et transmet la présence au boîtier audio par ESP-NOW.
-
-Le guide donne la liste du matériel, le câblage broche par broche, un exemple Arduino pour le montage filaire et les essais à réaliser avant l’installation. [Suivre le guide de fabrication](fabrication/README.md#matériel)
+- **Sur l’établi** — Un ESP32, le radar et deux pistes audio suffisent pour vérifier le déclenchement. [Matériel et câblage](fabrication/README.md#matériel)
+- **Avec deux boîtiers** — Le tiroir audio prend une plaque de **120 × 80 mm**. Le radar reste dehors sur batterie, dans une boîte Diall, avec un second ESP32. [Montage des deux modules](fabrication/revision-120x80/README.md)
 
 ## Boîtier 3D
 
-<img src="fabrication/01_ensemble.png" width="560" alt="Boîtier S.A.I.C. assemblé, version Claude">
+Le tiroir coulissant maintient la plaque par ses bords et se loge dans la coque Claude. Le radar est monté verticalement dans son berceau ChatGPT, contre la paroi de la boîte de dérivation. La nouvelle révision comprend le tiroir, le support ESP32 et le berceau à réutiliser ou à imprimer.
 
-Le modele 3D réunit le haut-parleur et les cartes dans un boîtier imprimable. Le tiroir arrière donne accès à l’électronique pour vérifier un branchement ou remplacer un module. Les quatre pièces peuvent être imprimées séparément.
-
-[Ouvrir le fichier Blender](fabrication/SAIC_Boitier.blend) · [Voir l’éclaté et les STL](fabrication/README.md#boîtier-3d)
+[Assemblage Blender à deux scènes](fabrication/revision-120x80/SAIC_Protoboard_120x80_Radar_Diall.blend) · [Pièces à imprimer](fabrication/revision-120x80/README.md#fichiers-3d)
 
 ## Réparer
 
