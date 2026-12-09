@@ -112,27 +112,7 @@ void loop() {
 
 ## Boîtier 3D
 
-La révision actuelle utilise un **tiroir audio pour protoboard 120 × 80 mm** et une **boîte Diall pour le radar**. [Voir les modèles, les STL et le montage](revision-120x80/README.md)
-
-### Version intégrée antérieure
-
-**Modèle Claude** · Un caisson acoustique en bas, un tiroir électronique démontable en haut et un berceau radar derrière la façade. Le modèle permet de changer une carte sans réimprimer le corps.
-
-![Vue éclatée montrant le tiroir électronique, le berceau du radar, le corps et la grille](02_vue_eclatee.png)
-
-| Fichier | Utilisation |
-| --- | --- |
-| [SAIC_Boitier.blend](SAIC_Boitier.blend) | Source modifiable dans Blender, en millimètres |
-| [Corps principal](Corps_Principal.stl) | Chambre du haut-parleur et logement du tiroir |
-| [Couvercle arrière](Couvercle_Arriere.stl) | Plateau pour monter les cartes hors du boîtier |
-| [Berceau du radar](Berceau_Radar.stl) | Support du LD2410C derrière la fenêtre avant |
-| [Grille du haut-parleur](Grille_HP.stl) | Protection amovible en façade |
-
-1. Importe les STL en millimètres, à 100 %. Vérifie les cotes des cartes et les passages de câbles sur le plateau électronique avant d’imprimer le grand corps.
-2. Pose le Dayton en façade avec son joint. Amène ses deux fils au tiroir sans les faire frotter contre la membrane. Garde la ventilation des cartes dégagée.
-3. Oriente la face antennes du radar vers la fenêtre plastique, sans pièce métallique devant elle. Fixe les cartes au tiroir, branche le haut-parleur puis glisse le tiroir et ferme avec ses quatre vis M3.
-
-[Vue avant](01_ensemble.png) · [Vue arrière](01b_ensemble_arriere.png) · [Coupe longitudinale](03_coupe_longitudinale_x0.png) · [Coupe du plateau électronique](04_coupe_plateau_electronique.png)
+Le module intérieur utilise un **tiroir audio pour protoboard 120 × 80 mm**. Le module extérieur regroupe le radar vertical, l’ESP32 et la batterie dans la boîte Diall. Pour préparer les pièces et vérifier leur implantation, ouvre le guide mécanique. [Assemblage Blender, STL et rendus](revision-120x80/README.md#fichiers-3d)
 
 ### Liaison entre les deux modules
 

@@ -25,7 +25,7 @@ Le S.A.I.C. est un dispositif de **dissuasion sonore** pour une entrée. Le rada
 
 ## Boîtier 3D
 
-Le tiroir coulissant maintient la plaque par ses bords et se loge dans la coque Claude. Le radar est monté verticalement dans son berceau ChatGPT, contre la paroi de la boîte de dérivation. La nouvelle révision comprend le tiroir, le support ESP32 et le berceau à réutiliser ou à imprimer.
+Le tiroir coulissant maintient la plaque par ses bords dans la coque audio. Le radar est monté verticalement contre la paroi de la boîte de dérivation. Le dossier 3D rassemble le tiroir, la coque, la grille du haut-parleur et les supports du module extérieur.
 
 [Assemblage Blender à deux scènes](fabrication/revision-120x80/SAIC_Protoboard_120x80_Radar_Diall.blend) · [Pièces à imprimer](fabrication/revision-120x80/README.md#fichiers-3d)
 
