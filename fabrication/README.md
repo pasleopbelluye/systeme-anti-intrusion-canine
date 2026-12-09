@@ -1,8 +1,10 @@
 # Fabriquer et réparer le S.A.I.C.
 
-[Retour à la présentation](../README.md) · [Matériel](#matériel) · [Câblage](#câblage) · [Boîtier 3D](#boîtier-3d) · [Vérifications](#vérifications) · [Dépannage](#dépannage)
+[Accueil](../README.md) · [🔧 Matériel](#matériel) · [🔌 Câblage](#câblage) · [📐 Boîtier 3D](#boîtier-3d) · [✅ Vérifications](#vérifications) · [🧰 Dépannage](#dépannage)
 
 Commence sur l’établi avec **un ESP32 et deux pistes audio**. Une fois la chaîne vérifiée, consulte le montage à deux modules pour placer la détection et la diffusion de part et d’autre de la porte. [Guide mécanique de la révision 120 × 80 mm](revision-120x80/README.md)
+
+![Les deux modules du S.A.I.C. avec le tiroir audio et la boîte radar ouverts](revision-120x80/apercu-deux-modules.jpg)
 
 ## Matériel
 
@@ -16,6 +18,8 @@ Commence sur l’établi avec **un ESP32 et deux pistes audio**. Une fois la cha
 | Petites pièces | Interrupteur, résistance de 1 kΩ, fils, visserie, joint pour le haut-parleur et multimètre |
 
 ## Câblage
+
+![Sur l’établi, le radar envoie la détection à l’ESP32, qui commande le DFPlayer. Le signal audio va de la sortie DAC à l’amplificateur puis au haut-parleur.](visuels/chaine-sur-etabli.webp)
 
 Broches de l’ESP32 **DevKit V1** pour l’exemple ci-dessous. Repère les signaux sur la sérigraphie de ton module. Câble hors tension, puis mesure la sortie du convertisseur à **5 V** avant d’y raccorder le radar et le lecteur. Les masses basse tension du montage sont communes. Utilise une seule source 5 V pour l’ESP32 et débranche son alimentation externe pour le programmer par USB.
 
@@ -114,6 +118,10 @@ void loop() {
 
 Le module intérieur utilise un **tiroir audio pour protoboard 120 × 80 mm**. Le module extérieur regroupe le radar vertical, l’ESP32 et la batterie dans la boîte Diall. Pour préparer les pièces et vérifier leur implantation, ouvre le guide mécanique. [Fichiers Blender et STL](revision-120x80/README.md#fichiers-3d) · [Galerie 3D et détails du montage](revision-120x80/README.md#galerie-3d)
 
+![Coulissement du tiroir et apparition de la protoboard montée](revision-120x80/galerie/tiroir-coulissant.gif)
+
+*Accès à l’ESP32, au lecteur et à l’ampli par le tiroir arrière.* [Voir le tiroir de dessus et la façade Ø11 mm](revision-120x80/README.md#galerie-3d)
+
 ### Liaison entre les deux modules
 
 Le module extérieur regroupe le LD2410C, un ESP32 et la batterie. Le module intérieur regroupe le second ESP32 et la chaîne audio. Le programme plus haut couvre l’essai filaire avec une seule carte. Pour la variante radio, valider l’envoi et la réception sur le même canal ESP-NOW, d’abord sur l’établi puis aux emplacements réels, porte fermée. [Montage extérieur Diall](revision-120x80/README.md#monter-le-radar-extérieur) · [Exemples ESP-NOW d’Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/espnow.html)
@@ -131,6 +139,14 @@ Le module extérieur regroupe le LD2410C, un ESP32 et la batterie. Le module int
 Répète les essais après avoir fermé le boîtier. Note la distance, le délai de réponse et les déclenchements hors zone pour comparer tes réglages.
 
 ## Dépannage
+
+### Repérer le radar et la batterie
+
+![Animation de l’ouverture de la boîte extérieure montrant la batterie en bas, le radar à gauche et le support ESP32 en haut](visuels/ouvrir-boite-radar.gif)
+
+*Dans la boîte Diall, le berceau radar longe la paroi gauche, l’ESP32 est en haut et la batterie prend place en bas.* Débranche la batterie avant d’intervenir sur les connexions. [Inspecter la vue éclatée](revision-120x80/galerie/radar-vue-eclatee.webp)
+
+### Trouver la panne
 
 | Symptôme | Vérification à faire en premier |
 | --- | --- |

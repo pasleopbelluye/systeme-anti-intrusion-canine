@@ -4,7 +4,7 @@
 
 **Un radar détecte une approche. Derrière la porte, on entend un chien réagir.**
 
-**[🔧 Monter le S.A.I.C.](fabrication/README.md#matériel)** · [📐 Galerie 3D et STL](fabrication/revision-120x80/README.md#galerie-3d) · [🧰 Dépanner](fabrication/README.md#dépannage)
+**[🔧 Monter le S.A.I.C.](fabrication/README.md)** · [📐 Galerie 3D et STL](fabrication/revision-120x80/README.md#galerie-3d) · [🧰 Dépanner](fabrication/README.md#dépannage)
 
 </div>
 
