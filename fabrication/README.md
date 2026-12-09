@@ -19,7 +19,7 @@ Commence sur l’établi avec **un ESP32 et deux pistes audio**. Une fois la cha
 
 ## Câblage
 
-![Sur l’établi, le radar envoie la détection à l’ESP32, qui commande le DFPlayer. Le signal audio va de la sortie DAC à l’amplificateur puis au haut-parleur.](visuels/chaine-sur-etabli.webp)
+![Frise 3D du montage sur établi, du radar LD2410C à l’ESP32 puis au DFPlayer Mini, à l’amplificateur TPA3118D2 et au haut-parleur Dayton.](visuels/chaine-sur-etabli.webp)
 
 Broches de l’ESP32 **DevKit V1** pour l’exemple ci-dessous. Repère les signaux sur la sérigraphie de ton module. Câble hors tension, puis mesure la sortie du convertisseur à **5 V** avant d’y raccorder le radar et le lecteur. Les masses basse tension du montage sont communes. Utilise une seule source 5 V pour l’ESP32 et débranche son alimentation externe pour le programmer par USB.
 
