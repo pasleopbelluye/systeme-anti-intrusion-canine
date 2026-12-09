@@ -26,7 +26,7 @@ Le guide donne la liste du matériel, le câblage broche par broche, un exemple 
 
 <img src="fabrication/01_ensemble.png" width="560" alt="Boîtier S.A.I.C. assemblé, version Claude">
 
-Le **modèle Claude** réunit le haut-parleur et les cartes dans un boîtier imprimable. Le tiroir arrière donne accès à l’électronique pour vérifier un branchement ou remplacer un module. Les quatre pièces peuvent être imprimées séparément.
+Le modele 3D réunit le haut-parleur et les cartes dans un boîtier imprimable. Le tiroir arrière donne accès à l’électronique pour vérifier un branchement ou remplacer un module. Les quatre pièces peuvent être imprimées séparément.
 
 [Ouvrir le fichier Blender](fabrication/SAIC_Boitier.blend) · [Voir l’éclaté et les STL](fabrication/README.md#boîtier-3d)
 
