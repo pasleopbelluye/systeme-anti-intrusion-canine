@@ -1,6 +1,6 @@
 # Révision mécanique S.A.I.C. 120 × 80 mm
 
-[Accueil](../../README.md) · [Câblage](../README.md#câblage) · [Pièces 3D](#fichiers-3d) · [Dépannage](../README.md#dépannage)
+[Accueil](../../README.md) · [Câblage](../README.md#câblage) · [Pièces 3D](#fichiers-3d) · [Galerie](#galerie-3d) · [Dépannage](../README.md#dépannage)
 
 **Deux modules**. La coque intérieure reçoit un tiroir équipé d’une plaque de prototypage de 120 × 80 mm. La boîte extérieure abrite le radar vertical, l’ESP32 émetteur et la batterie.
 
@@ -29,6 +29,28 @@
 - **Boîte Diall 3013BD, 135 × 160 × 65 mm** — Place le berceau radar verticalement contre une paroi latérale. Vérifie la détection dans la zone visée, avec le couvercle fermé.
 - **ESP32 DevKit V1 à 30 broches** — Fixe la carte sur les entretoises, aux entraxes de **46,4 × 23,1 mm**. La semelle plane se pose sur des cales adhésives ajustées aux bossages réels de la boîte.
 - **Batterie d’environ 110 × 85 × 25 mm** — Vérifie la place de son connecteur et du faisceau. L’implantation intérieure des cales et des bossages est estimée en CAO.
+
+## Galerie 3D
+
+Clique sur un rendu pour le voir en grand.
+
+### Module audio
+
+| Enceinte fermée | Tiroir vu de dessus |
+| --- | --- |
+| [![Boîtier fermé vu de trois quarts, grille en façade](galerie/boitier-audio-face.webp)](galerie/boitier-audio-face.webp) | [![Tiroir sorti vu de dessus, avec la plaque et les cartes](galerie/tiroir-dessus.webp)](galerie/tiroir-dessus.webp) |
+| La grille protège le haut-parleur en façade. | La protoboard et ses modules restent accessibles une fois le tiroir sorti. |
+
+[![Gros plan du panneau arrière, avec le perçage rond et quatre encoches aux angles](galerie/facade-arriere.webp)](galerie/facade-arriere.webp)
+
+*Façade arrière. Le perçage Ø11 mm et les quatre encoches de fixation sont visibles sur ce plan.*
+
+### Module radar
+
+| Boîte ouverte de face | Vue éclatée avec couvercle déposé |
+| --- | --- |
+| [![Boîte Diall ouverte avec radar vertical à gauche, ESP32 en haut et batterie en bas](galerie/radar-face-ouverte.webp)](galerie/radar-face-ouverte.webp) | [![Vue éclatée montrant la boîte, le couvercle, la batterie et le support ESP32](galerie/radar-vue-eclatee.webp)](galerie/radar-vue-eclatee.webp) |
+| Le radar se fixe contre la paroi latérale. | La batterie et le support ESP32 sont écartés pour montrer leur emplacement. |
 
 ## Préparer l’impression
 

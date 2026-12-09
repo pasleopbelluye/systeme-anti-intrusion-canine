@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="Banniere_SAIC.png" width="440" alt="S.A.I.C. — Système anti-intrusion canine">
+<img src="Banniere_SAIC.png" width="360" alt="S.A.I.C. — Système anti-intrusion canine">
 
 **Un radar détecte une approche. Derrière la porte, on entend un chien réagir.**
 
-**[Commencer le montage](fabrication/README.md#matériel)** · [Télécharger les pièces 3D](fabrication/revision-120x80/README.md#fichiers-3d) · [Dépanner](fabrication/README.md#dépannage)
+**[🔧 Monter le S.A.I.C.](fabrication/README.md#matériel)** · [📐 Galerie 3D et STL](fabrication/revision-120x80/README.md#galerie-3d) · [🧰 Dépanner](fabrication/README.md#dépannage)
 
 </div>
 
@@ -27,7 +27,11 @@ Le S.A.I.C. est un dispositif de **dissuasion sonore** pour une entrée. Le rada
 
 Le tiroir coulissant maintient la plaque par ses bords dans la coque audio. Le radar est monté verticalement contre la paroi de la boîte de dérivation. Le dossier 3D rassemble le tiroir, la coque, la grille du haut-parleur et les supports du module extérieur.
 
-[Assemblage Blender à deux scènes](fabrication/revision-120x80/SAIC_Protoboard_120x80_Radar_Diall.blend) · [Pièces à imprimer](fabrication/revision-120x80/README.md#fichiers-3d)
+![Animation du tiroir qui coulisse pour donner accès à la protoboard et à ses modules](fabrication/revision-120x80/galerie/tiroir-coulissant.gif)
+
+*Animation du modèle 3D montrant l’accès à l’électronique par l’arrière.*
+
+[Voir les détails en images](fabrication/revision-120x80/README.md#galerie-3d) · [Assemblage Blender](fabrication/revision-120x80/SAIC_Protoboard_120x80_Radar_Diall.blend) · [Télécharger les STL](fabrication/revision-120x80/README.md#fichiers-3d)
 
 ## Réparer
 

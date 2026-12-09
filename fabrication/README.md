@@ -112,7 +112,7 @@ void loop() {
 
 ## Boîtier 3D
 
-Le module intérieur utilise un **tiroir audio pour protoboard 120 × 80 mm**. Le module extérieur regroupe le radar vertical, l’ESP32 et la batterie dans la boîte Diall. Pour préparer les pièces et vérifier leur implantation, ouvre le guide mécanique. [Assemblage Blender, STL et rendus](revision-120x80/README.md#fichiers-3d)
+Le module intérieur utilise un **tiroir audio pour protoboard 120 × 80 mm**. Le module extérieur regroupe le radar vertical, l’ESP32 et la batterie dans la boîte Diall. Pour préparer les pièces et vérifier leur implantation, ouvre le guide mécanique. [Fichiers Blender et STL](revision-120x80/README.md#fichiers-3d) · [Galerie 3D et détails du montage](revision-120x80/README.md#galerie-3d)
 
 ### Liaison entre les deux modules
 
