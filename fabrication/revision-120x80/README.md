@@ -11,6 +11,7 @@
 | [Assemblage Blender](SAIC_Protoboard_120x80_Radar_Diall.blend) | Deux scènes modifiables, audio et radar, à l’échelle millimétrique |
 | [Tiroir 120 × 80 mm](Tiroir_120x80_D11.stl) | Pièce à imprimer pour monter la protoboard dans la coque audio |
 | [Support ESP32 Diall](Support_ESP32_Diall.stl) | Pièce à imprimer pour le DevKit V1 extérieur |
+| [Support de batterie vissé](support-batterie/Support_batterie_Diall_3013BD_V1.stl) et [gabarit des vis](support-batterie/Gabarit_vis_Diall_3013BD.stl) | Prototype pour la Diall 3013BD. Essaie le gabarit sur les bossages avant d’imprimer le support. |
 | [Berceau radar vertical](Berceau_Radar_Vertical.stl) | Réutiliser la pièce existante ou imprimer ce STL pour une nouvelle installation |
 | [Coque audio](Corps_Principal.stl) et [grille du haut-parleur](Grille_HP.stl) | À reprendre pour fabriquer l’enceinte audio |
 
@@ -28,7 +29,7 @@
 
 - **Boîte Diall 3013BD, 135 × 160 × 65 mm** — Place le berceau radar verticalement contre une paroi latérale. Vérifie la détection dans la zone visée, avec le couvercle fermé.
 - **ESP32 DevKit V1 à 30 broches** — Fixe la carte sur les entretoises, aux entraxes de **46,4 × 23,1 mm**. La semelle plane se pose sur des cales adhésives ajustées aux bossages réels de la boîte.
-- **Batterie d’environ 110 × 85 × 25 mm** — Vérifie la place de son connecteur et du faisceau. L’implantation intérieure des cales et des bossages est estimée en CAO.
+- **Batterie d’environ 110 × 85 × 25 mm** — Le support vissé prend appui sur deux bossages centraux. Une sangle de 15 mm retient la batterie. Utilise le gabarit pour vérifier l’entraxe et la visserie, puis contrôle le passage du câble et la place restante avec le radar et l’ESP32. [Guide du support de batterie](support-batterie/README.md)
 
 ## Galerie 3D
 
@@ -52,6 +53,14 @@ Clique sur un rendu pour le voir en grand.
 | [![Boîte Diall ouverte avec radar vertical à gauche, ESP32 en haut et batterie en bas](galerie/radar-face-ouverte.webp)](galerie/radar-face-ouverte.webp) | [![Vue éclatée montrant la boîte, le couvercle, la batterie et le support ESP32](galerie/radar-vue-eclatee.webp)](galerie/radar-vue-eclatee.webp) |
 | Le radar se fixe contre la paroi latérale. | La batterie et le support ESP32 sont écartés pour montrer leur emplacement. |
 
+### Support de batterie
+
+| Support seul | Implantation indicative dans la boîte |
+| --- | --- |
+| [![Berceau avec les deux lumières de fixation au centre](support-batterie/Support_batterie.png)](support-batterie/Support_batterie.png) | [![Batterie sanglée dans la boîte Diall avec le radar sur le côté](support-batterie/Batterie_dans_boite.png)](support-batterie/Batterie_dans_boite.png) |
+
+[Voir les bossages à contrôler](support-batterie/Bossages_Diall_reperes.jpg) · [Ouvrir le modèle Blender du support](support-batterie/Support_batterie_Diall_3013BD.blend)
+
 ## Préparer l’impression
 
-Importer les STL en millimètres à **100 %**, semelle à plat. Le tranchage a été vérifié sur un profil **Bambu Lab A1, buse de 0,4 mm, PLA noir, couches de 0,20 mm et quatre parois**. Les dimensions et le montage final restent à contrôler sur les pièces imprimées et le matériel réel.
+Importer les STL en millimètres à **100 %**, semelle à plat. Le tranchage du tiroir et du support ESP32 a été vérifié sur un profil **Bambu Lab A1, buse de 0,4 mm, PLA noir, couches de 0,20 mm et quatre parois**. Pour le support de batterie, commence par le [gabarit des vis](support-batterie/Gabarit_vis_Diall_3013BD.stl). Les dimensions et le montage final restent à contrôler sur les pièces imprimées et le matériel réel.

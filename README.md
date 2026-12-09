@@ -21,7 +21,7 @@ Le S.A.I.C. est un dispositif de **dissuasion sonore** pour une entrée. Le rada
 ## Fabriquer
 
 - **Sur l’établi** — Un ESP32, le radar et deux pistes audio suffisent pour vérifier le déclenchement. [Matériel et câblage](fabrication/README.md#matériel)
-- **Avec deux boîtiers** — Le tiroir audio prend une plaque de **120 × 80 mm**. Le radar reste dehors sur batterie, dans une boîte Diall, avec un second ESP32. [Montage des deux modules](fabrication/revision-120x80/README.md)
+- **Avec deux boîtiers** — Le tiroir audio prend une plaque de **120 × 80 mm**. Le radar reste dehors sur batterie, dans une boîte Diall, avec un second ESP32. [Montage des deux modules](fabrication/revision-120x80/README.md) · [🔋 Support de batterie et gabarit](fabrication/revision-120x80/support-batterie/README.md)
 
 ## Boîtier 3D
 

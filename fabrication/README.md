@@ -144,7 +144,7 @@ Répète les essais après avoir fermé le boîtier. Note la distance, le délai
 
 ![Animation de l’ouverture de la boîte extérieure montrant la batterie en bas, le radar à gauche et le support ESP32 en haut](visuels/ouvrir-boite-radar.gif)
 
-*Dans la boîte Diall, le berceau radar longe la paroi gauche, l’ESP32 est en haut et la batterie prend place en bas.* Débranche la batterie avant d’intervenir sur les connexions. [Inspecter la vue éclatée](revision-120x80/galerie/radar-vue-eclatee.webp)
+*Dans la boîte Diall, le berceau radar longe la paroi gauche, l’ESP32 est en haut et la batterie prend place en bas.* Débranche la batterie avant d’intervenir sur les connexions. [Inspecter la vue éclatée](revision-120x80/galerie/radar-vue-eclatee.webp) · [🔋 Retirer la batterie et vérifier sa fixation](revision-120x80/support-batterie/README.md#essai-avant-impression-complète)
 
 ### Trouver la panne
 
