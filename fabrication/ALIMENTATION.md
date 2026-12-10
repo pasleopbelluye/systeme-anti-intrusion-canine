@@ -4,7 +4,7 @@
 
 ## Module radar extérieur sur batterie
 
-Le montage de référence proposé utilise une **batterie externe USB avec sortie fixe 5 V CC**, capable de fournir au moins 1 A en continu et de rester allumée avec le radar et l’ESP32 alimentés sans présence détectée. Le support a été dessiné pour un bloc d’environ **110 × 85 × 25 mm**. La marque, le modèle, la capacité et le connecteur de la batterie réellement utilisée restent à relever sur son étiquette. Vérifie aussi la place prise par la fiche branchée.
+Le montage de référence proposé utilise une **batterie externe USB avec sortie fixe 5 V CC**, capable de fournir au moins 1 A en continu et de rester allumée avec le radar et l’ESP32 alimentés sans présence détectée. Le support a été dessiné pour un bloc d’environ **110 × 85 × 25 mm**. La marque, le modèle, la capacité et le connecteur de la batterie réellement utilisée restent à relever sur son étiquette. Vérifie aussi la place prise par la fiche branchée. Pour documenter une référence compatible, reporte les informations de l’étiquette et les tensions mesurées pendant les essais dans le [tableau des mesures](ESSAIS.md#mesures-%C3%A0-transmettre).
 
 ```text
 Batterie USB 5 V fixe
@@ -30,4 +30,4 @@ Le guide de référence utilise un bloc fermé **12 V CC / 3 A**. Le bloc alimen
 
 ## Passage arrière du tiroir
 
-Le perçage arrière du tiroir était prévu pour le câble ou l’embase d’alimentation du radar **dans la variante filaire**. Vérifie le diamètre de la pièce choisie avant de la monter. Avec le radar extérieur alimenté par batterie, ce passage ne joue aucun rôle dans la liaison entre boîtiers. L’arrivée 12 V du module audio garde son propre chemin de câblage, à vérifier sur la coque et le connecteur employés.
+Le perçage arrière du tiroir était prévu pour le câble ou l’embase d’alimentation du radar **dans la variante filaire**. Vérifie le diamètre de la pièce choisie avant de la monter. Avec le radar extérieur alimenté par batterie, ce passage ne joue aucun rôle dans la liaison entre boîtiers. L’emplacement de l’arrivée 12 V audio, la référence de son embase et les cotes du passage restent à relever sur la coque utilisée. Avant de modifier la coque, repère à blanc un trajet qui laisse le tiroir coulisser et garde les fils à l’écart de ses arêtes. Relève le diamètre ou la largeur du passage, l’épaisseur de la paroi et la place de la fiche branchée. Note aussi la tension et la polarité du bloc réellement utilisé.

@@ -24,7 +24,7 @@ Commence sur l’établi avec **un ESP32 et deux pistes audio**. Une fois la cha
 | 1 + 1 | Batterie USB 5 V fixe et adaptateur USB à bornes. [Choisir et câbler la batterie](ALIMENTATION.md) |
 | 1 | Protoboard 120 × 80 mm pour le tiroir audio |
 | 1 de chaque | Coque, tiroir, grille, support ESP32, berceau radar et support batterie. [STL et gabarit](revision-120x80/README.md#fichiers-3d) |
-| 1 + 2 | Sangle auto-agrippante 15 mm et vis avec rondelles pour les deux bossages. Dimensions à relever avec le gabarit. |
+| 1 + 2 | Sangle auto-agrippante 15 mm et vis avec rondelles pour les deux bossages. Dimensions à relever avec le gabarit. [Mesures à relever avant achat](ESSAIS.md#mesures-%C3%A0-transmettre) |
 | 4 + 4 | Vis nylon M2,5 courtes et rondelles isolantes Ø9 mm pour la protoboard |
 | Selon le montage | Vis M3 compatibles avec les quatre fixations de la coque audio, fixations du haut-parleur, joint, cales du berceau radar et fixation du support ESP32. Mesure les longueurs sur la coque et les pièces réelles. |
 
@@ -71,7 +71,7 @@ L’ESP32 extérieur transmet l’état du radar. L’ESP32 intérieur reçoit c
 
 ### Régler le radar
 
-1. Alimente le radar et ouvre **HLK Radar Tool**. Sélectionne le radar correspondant à ton boîtier. Relève les réglages actuels avant de les changer.
+1. Alimente le radar, active le Bluetooth du téléphone et ouvre **HLKRadarTools**, l’application indiquée par Hi-Link. Sélectionne le radar dans la liste des modules proches. Relève les réglages actuels avant de les changer. [Notice Hi-Link, connexion à l’application](https://h.hlktech.com/download/HLK-LD2410C-24G/1/HLK%20LD2410C%E7%94%9F%E5%91%BD%E5%AD%98%E5%9C%A8%E6%84%9F%E5%BA%94%E6%A8%A1%E7%BB%84%E8%AF%B4%E6%98%8E%E4%B9%A6%20V1.09.pdf#page=14)
 2. Délimite au sol la zone à surveiller. Avec une résolution configurée à 0,75 m, pars d’environ 3 m pour un essai court et ajuste les limites de détection mobile et immobile. C’est une valeur de départ proposée. Vérifie la distance à laquelle ton radar réagit.
 3. Ferme le couvercle et fais trois séries de passages, dans la zone, sur ses bords et hors zone. Ajuste la sensibilité par zone si le radar réagit au trottoir. Relève aussi le délai de retour à « Zone libre ». [Manuel Hi-Link LD2410C](https://atta.szlcsc.com/upload/public/pdf/source/20240914/B05FAB673DEA8E2DA4942DF421E9CC23.pdf#page=8)
 
@@ -85,7 +85,7 @@ L’ESP32 extérieur transmet l’état du radar. L’ESP32 intérieur reçoit c
 | Passer hors de la zone à surveiller | Le dispositif reste silencieux après réglage et orientation du radar. |
 | Écouter depuis l’extérieur, porte fermée | Les sons sont audibles et intelligibles, sans saturation gênante. |
 
-Répète les essais après avoir fermé le boîtier. Utilise le [tableau des essais réels](ESSAIS.md) pour relever les résultats sur ton montage.
+Pour le montage radio, suis la [checklist sur table](ESSAIS.md#essai-sur-table), puis la [checklist porte fermée](ESSAIS.md#essai-porte-ferm%C3%A9e). Les [mesures à transmettre](ESSAIS.md#mesures-%C3%A0-transmettre) permettent de comparer les deux essais.
 
 ## Dépannage
 
