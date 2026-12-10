@@ -4,7 +4,7 @@
 
 **Un radar détecte une approche. Derrière la porte, on entend un chien réagir.**
 
-**[🔧 Monter le S.A.I.C.](fabrication/README.md)** · [📐 Galerie 3D et STL](fabrication/revision-120x80/README.md#galerie-3d) · [🧰 Dépanner](fabrication/README.md#dépannage)
+**[🔧 Monter le S.A.I.C.](fabrication/README.md)** · [📡 Programmer les ESP32](firmware/README.md) · [📐 Galerie 3D et STL](fabrication/revision-120x80/README.md#galerie-3d) · [🧰 Dépanner](fabrication/README.md#dépannage)
 
 </div>
 
@@ -16,25 +16,29 @@ Le S.A.I.C. est un dispositif de **dissuasion sonore** pour une entrée. Le rada
 
 | Détecter | Décider | Diffuser |
 | --- | --- | --- |
-| Le radar **HLK-LD2410C** repère une présence dans la zone réglée. | L’**ESP32** vérifie que le dispositif est armé et déclenche une scène. | Le **DFPlayer Mini** lit le MP3 sur microSD et le haut-parleur le diffuse à l’intérieur. |
+| Le radar **HLK-LD2410C** repère une présence dans la zone réglée. | L’**ESP32 audio** lit l’état transmis par le module extérieur et tient compte de l’interrupteur d’armement. | Le **DFPlayer Mini** lit le MP3 sur microSD et le haut-parleur le diffuse à l’intérieur. |
 
 ## Fabriquer
 
-- **Sur l’établi** — Un ESP32, le radar et deux pistes audio suffisent pour vérifier le déclenchement. [Matériel et câblage](fabrication/README.md#matériel)
-- **Avec deux boîtiers** — Le tiroir audio prend une plaque de **120 × 80 mm**. Le radar reste dehors sur batterie, dans une boîte Diall, avec un second ESP32. [Montage des deux modules](fabrication/revision-120x80/README.md) · [🔋 Support de batterie et gabarit](fabrication/revision-120x80/support-batterie/README.md)
+**État du projet** · Les programmes pour l’établi et pour les deux boîtiers sont disponibles. La variante radio reste à valider sur le montage physique. [Voir les essais à faire](fabrication/ESSAIS.md)
+
+- **Sur l’établi** — Un ESP32, le radar et deux pistes audio permettent de vérifier le déclenchement avec la chaîne audio. [Matériel et câblage](fabrication/README.md#matériel)
+- **Avec deux boîtiers** — Le tiroir audio prend une plaque de **120 × 80 mm**. Le radar reste dehors sur batterie, dans une boîte Diall, avec un second ESP32. [Alimentation des deux boîtiers](fabrication/ALIMENTATION.md) · [Appairage ESP-NOW](firmware/README.md#appairer-les-deux-cartes) · [🔋 Support de batterie et gabarit](fabrication/revision-120x80/support-batterie/README.md)
 
 ## Boîtier 3D
 
-Le tiroir coulissant maintient la plaque par ses bords dans la coque audio. Le radar est monté verticalement contre la paroi de la boîte de dérivation. Le dossier 3D rassemble le tiroir, la coque, la grille du haut-parleur et les supports du module extérieur.
+Le tiroir coulissant maintient la plaque par ses bords dans la coque audio. Le radar est monté verticalement contre la paroi de la boîte de dérivation. Le dossier 3D rassemble le tiroir, la coque, la grille du haut-parleur et les supports du module extérieur. [Télécharger le ZIP des STL de la version 0.2.0](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/releases/download/v0.2.0/SAIC-STL-v0.2.0.zip)
 
 ![Animation du tiroir qui coulisse pour donner accès à la protoboard et à ses modules](fabrication/revision-120x80/galerie/tiroir-coulissant.gif)
 
 *Animation du modèle 3D montrant l’accès à l’électronique par l’arrière.*
 
-[Voir les détails en images](fabrication/revision-120x80/README.md#galerie-3d) · [Assemblage Blender](fabrication/revision-120x80/SAIC_Protoboard_120x80_Radar_Diall.blend) · [Télécharger les STL](fabrication/revision-120x80/README.md#fichiers-3d)
+[Voir les détails en images](fabrication/revision-120x80/README.md#galerie-3d) · [Assemblage Blender](fabrication/revision-120x80/SAIC_Protoboard_120x80_Radar_Diall.blend) · [Voir les STL pièce par pièce](fabrication/revision-120x80/README.md#fichiers-3d)
 
 ## Réparer
 
 Commence par isoler le symptôme. Si le radar détecte mais que le son ne part pas, vérifie d’abord la carte microSD et la liaison du lecteur. Si le son grésille, contrôle les tensions pendant la lecture. Le tableau de dépannage suit la chaîne, de la détection au haut-parleur. [Trouver la panne](fabrication/README.md#dépannage)
 
-> Le guide permet de démarrer sur l’établi. La portée, le volume porte fermée et l’autonomie de la variante à deux boîtiers restent à mesurer sur ton installation.
+> Le guide permet de démarrer sur l’établi. La portée, le volume porte fermée et l’autonomie de la variante à deux boîtiers font partie des [essais à réaliser sur le montage physique](fabrication/ESSAIS.md#essais-%C3%A0-r%C3%A9aliser-sur-le-montage-r%C3%A9el).
+
+[Licences et crédits](LICENCES.md)

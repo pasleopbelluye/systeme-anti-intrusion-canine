@@ -8,14 +8,27 @@ Commence sur l’établi avec **un ESP32 et deux pistes audio**. Une fois la cha
 
 ## Matériel
 
-| Pièce | Référence du montage |
+| Qté | Pour l’essai sur établi |
 | --- | --- |
-| Détection | Radar de présence Hi-Link **HLK-LD2410C**, avec son connecteur |
-| Commande | **ESP32 DevKit V1** à 30 broches, module ESP-WROOM-32 |
-| Lecture | **DFPlayer Mini** HW-247A et carte microSD FAT32 ≤ 32 Go |
-| Diffusion | Ampli mono **HW-327 / TPA3118D2** et **Dayton Audio PC105-4** (4 Ω) |
-| Alimentation | Bloc secteur fermé **12 V CC / 3 A** pour ce montage de référence, convertisseur **LM2596S** réglé à 5 V |
-| Petites pièces | Interrupteur, résistance de 1 kΩ, fils, visserie, joint pour le haut-parleur et multimètre |
+| 1 | Radar Hi-Link **HLK-LD2410C** avec connecteur |
+| 1 | **ESP32 DevKit V1** à 30 broches, ESP-WROOM-32 |
+| 1 + 1 | **DFPlayer Mini HW-247A** et microSD FAT32 ≤ 32 Go |
+| 1 + 1 | Ampli mono **HW-327 / TPA3118D2** et **Dayton Audio PC105-4** (4 Ω) |
+| 1 + 1 | Bloc secteur fermé **12 V CC / 3 A** et convertisseur **LM2596S** réglé à 5 V |
+| 1 + 1 | Interrupteur d’armement et résistance 1 kΩ |
+| Selon le montage | Fils, connecteurs, support de câblage et câble USB de programmation |
+
+| Qté | À ajouter pour les deux boîtiers |
+| --- | --- |
+| 1 + 1 | Second DevKit V1 30 broches et boîte **Diall 3013BD 160 × 135 × 65 mm** |
+| 1 + 1 | Batterie USB 5 V fixe et adaptateur USB à bornes. [Choisir et câbler la batterie](ALIMENTATION.md) |
+| 1 | Protoboard 120 × 80 mm pour le tiroir audio |
+| 1 de chaque | Coque, tiroir, grille, support ESP32, berceau radar et support batterie. [STL et gabarit](revision-120x80/README.md#fichiers-3d) |
+| 1 + 2 | Sangle auto-agrippante 15 mm et vis avec rondelles pour les deux bossages. Dimensions à relever avec le gabarit. |
+| 4 + 4 | Vis nylon M2,5 courtes et rondelles isolantes Ø9 mm pour la protoboard |
+| Selon le montage | Vis M3 compatibles avec les quatre fixations de la coque audio, fixations du haut-parleur, joint, cales du berceau radar et fixation du support ESP32. Mesure les longueurs sur la coque et les pièces réelles. |
+
+**Outillage** · Multimètre, tournevis, pied à coulisse, imprimante 3D et outillage adapté au câblage choisi.
 
 ## Câblage
 
@@ -38,81 +51,9 @@ Le 12 V ci-dessus est un choix de montage. Si tu reprends un appareil existant, 
 
 ### Sons et premier démarrage
 
-1. Place deux MP3 courts dans `mp3/0001.mp3` et `mp3/0002.mp3` à la racine d’une carte FAT32. Utilise des prises que tu as enregistrées ou des sons dont la licence permet ton usage.
-2. Dans Arduino IDE, installe le paquet de cartes **esp32** d’Espressif et la bibliothèque **DFRobotDFPlayerMini**. Sélectionne **DOIT ESP32 DEVKIT V1**, puis téléverse le programme ci-dessous.
-3. Démarre interrupteur ouvert et ouvre le moniteur série à **115200 bauds**. Une fois le lecteur prêt, arme l’appareil à faible volume et entre dans la zone. Le montage joue une piste par présence et alterne les deux fichiers. Ouvre l’interrupteur pour arrêter la lecture.
-
-<details>
-<summary><strong>Voir le programme Arduino de démarrage</strong></summary>
-
-Cet exemple est conçu pour valider la chaîne sur un seul ESP32. Il reste à essayer sur ton matériel.
-
-```cpp
-#include <Arduino.h>
-#include <DFRobotDFPlayerMini.h>
-
-constexpr int radarPin = 27;
-constexpr int armPin = 26;
-constexpr int playerRx = 16;
-constexpr int playerTx = 17;
-constexpr unsigned long settleMs = 200;
-
-DFRobotDFPlayerMini player;
-bool playerReady = false;
-bool lastRawPresence = false;
-bool presence = false;
-bool playedDuringPresence = false;
-bool wasArmed = false;
-unsigned long rawChangedAt = 0;
-int nextTrack = 1;
-
-void setup() {
-  pinMode(radarPin, INPUT_PULLDOWN);
-  pinMode(armPin, INPUT_PULLUP);
-  Serial.begin(115200);
-  Serial1.begin(9600, SERIAL_8N1, playerRx, playerTx);
-  delay(1000);
-  playerReady = player.begin(Serial1);
-  if (playerReady) {
-    player.volume(8);
-    Serial.println("DFPlayer pret");
-  } else {
-    Serial.println("DFPlayer absent : verifier alimentation, carte SD et RX/TX");
-  }
-}
-
-void loop() {
-  const unsigned long now = millis();
-  const bool rawPresence = digitalRead(radarPin) == HIGH;
-  if (rawPresence != lastRawPresence) {
-    lastRawPresence = rawPresence;
-    rawChangedAt = now;
-  }
-  if (now - rawChangedAt >= settleMs && rawPresence != presence) {
-    presence = rawPresence;
-    Serial.println(presence ? "Presence" : "Zone libre");
-  }
-  if (!presence) {
-    playedDuringPresence = false;
-  }
-
-  const bool armed = digitalRead(armPin) == LOW;
-  if (playerReady && wasArmed && !armed) {
-    player.stop();
-  }
-  if (playerReady && armed && presence && !playedDuringPresence) {
-    player.playMp3Folder(nextTrack);
-    nextTrack = (nextTrack == 1) ? 2 : 1;
-    playedDuringPresence = true;
-  }
-  wasArmed = armed;
-  delay(20);
-}
-```
-
-</details>
-
-[Bibliothèque Arduino du lecteur](https://github.com/DFRobot/DFRobotDFPlayerMini) · [Série sur ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/serial.html)
+1. Copie les [deux aboiements de test](audio/README.md) dans `mp3/0001.mp3` et `mp3/0002.mp3` à la racine d’une carte FAT32. Insère la carte avant de mettre le lecteur sous tension.
+2. Prépare Arduino IDE et téléverse [SAIC_Etabli.ino](../firmware/SAIC_Etabli/SAIC_Etabli.ino). [Installation et versions des dépendances](../firmware/README.md#pr%C3%A9parer-arduino-ide)
+3. Démarre interrupteur ouvert et ouvre le moniteur série à 115200 bauds. Une fois le lecteur prêt, arme à faible volume et entre dans la zone. Le montage joue une piste par présence et alterne les deux fichiers. Ouvre l’interrupteur pour arrêter la lecture.
 
 ## Boîtier 3D
 
@@ -124,7 +65,15 @@ Le module intérieur utilise un **tiroir audio pour protoboard 120 × 80 mm**. L
 
 ### Liaison entre les deux modules
 
-Le module extérieur regroupe le LD2410C, un ESP32 et la batterie. Le module intérieur regroupe le second ESP32 et la chaîne audio. Le programme plus haut couvre l’essai filaire avec une seule carte. Pour la variante radio, valider l’envoi et la réception sur le même canal ESP-NOW, d’abord sur l’établi puis aux emplacements réels, porte fermée. [Montage extérieur Diall](revision-120x80/README.md#monter-le-radar-extérieur) · [Exemples ESP-NOW d’Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/espnow.html)
+L’ESP32 extérieur transmet l’état du radar. L’ESP32 intérieur reçoit cet état et commande le DFPlayer quand l’interrupteur est fermé. Le radar reste sur GPIO27 côté extérieur. Côté intérieur, l’interrupteur, le lecteur et l’ampli reprennent le câblage du tableau ci-dessus. Chaque boîtier a sa propre alimentation.
+
+[Alimentation des deux boîtiers](ALIMENTATION.md) · [Programmes et appairage ESP-NOW](../firmware/README.md#appairer-les-deux-cartes) · [Montage extérieur Diall](revision-120x80/README.md#monter-le-radar-ext%C3%A9rieur)
+
+### Régler le radar
+
+1. Alimente le radar et ouvre **HLK Radar Tool**. Sélectionne le radar correspondant à ton boîtier. Relève les réglages actuels avant de les changer.
+2. Délimite au sol la zone à surveiller. Avec une résolution configurée à 0,75 m, pars d’environ 3 m pour un essai court et ajuste les limites de détection mobile et immobile. C’est une valeur de départ proposée. Vérifie la distance à laquelle ton radar réagit.
+3. Ferme le couvercle et fais trois séries de passages, dans la zone, sur ses bords et hors zone. Ajuste la sensibilité par zone si le radar réagit au trottoir. Relève aussi le délai de retour à « Zone libre ». [Manuel Hi-Link LD2410C](https://atta.szlcsc.com/upload/public/pdf/source/20240914/B05FAB673DEA8E2DA4942DF421E9CC23.pdf#page=8)
 
 ## Vérifications
 
@@ -136,7 +85,7 @@ Le module extérieur regroupe le LD2410C, un ESP32 et la batterie. Le module int
 | Passer hors de la zone à surveiller | Le dispositif reste silencieux après réglage et orientation du radar. |
 | Écouter depuis l’extérieur, porte fermée | Les sons sont audibles et intelligibles, sans saturation gênante. |
 
-Répète les essais après avoir fermé le boîtier. Note la distance, le délai de réponse et les déclenchements hors zone pour comparer tes réglages.
+Répète les essais après avoir fermé le boîtier. Utilise le [tableau des essais réels](ESSAIS.md) pour relever les résultats sur ton montage.
 
 ## Dépannage
 
@@ -144,9 +93,15 @@ Répète les essais après avoir fermé le boîtier. Note la distance, le délai
 
 ![Animation de l’ouverture de la boîte extérieure montrant la batterie en bas, le radar à gauche et le support ESP32 en haut](visuels/ouvrir-boite-radar.gif)
 
-*Dans la boîte Diall, le berceau radar longe la paroi gauche, l’ESP32 est en haut et la batterie prend place en bas.* Débranche la batterie avant d’intervenir sur les connexions. [Inspecter la vue éclatée](revision-120x80/galerie/radar-vue-eclatee.webp) · [🔋 Retirer la batterie et vérifier sa fixation](revision-120x80/support-batterie/README.md#essai-avant-impression-complète)
+*Ce GIF montre l’ouverture de la boîte avec l’implantation mécanique antérieure.* Débranche la batterie avant d’intervenir sur le module radar et coupe le bloc secteur avant d’ouvrir le module audio. [Voir la nouvelle implantation indicative](revision-120x80/support-batterie/Batterie_dans_boite.png) · [🔋 Retirer la batterie et vérifier sa fixation](revision-120x80/support-batterie/README.md#essai-avant-impression-complète)
 
 ### Trouver la panne
+
+| Étape radio | Indice au moniteur série | Si l’indice manque |
+| --- | --- | --- |
+| Détection extérieure | Émetteur · `Radar : Presence` | Contrôle le 5 V du radar, GND, OUT → GPIO27 et les réglages de zone. |
+| Réception intérieure | Récepteur · `Radio recue : Presence` | Approche les cartes. Contrôle les deux adresses MAC station, le canal, les fichiers d’appairage et l’alimentation extérieure. |
+| Commande de lecture | Récepteur · `Lecture demandee` | Vérifie l’armement et le message `DFPlayer pret`. Après une reconnexion en zone occupée, sors de la zone puis reviens. Si la commande apparaît sans son, teste la chaîne filaire et la microSD. |
 
 | Symptôme | Vérification à faire en premier |
 | --- | --- |

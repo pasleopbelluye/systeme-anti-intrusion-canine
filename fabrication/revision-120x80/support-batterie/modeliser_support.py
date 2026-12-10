@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Blender 5.x: blender -b --python modeliser_support.py"""
 from math import cos, pi, sin
 from pathlib import Path
@@ -212,6 +213,12 @@ def montage(support):
     copie.location.z += HAUTEUR_BOSSAGES_ESTIMEE
     pied_batterie = HAUTEUR_BOSSAGES_ESTIMEE + PLAN_APPUI_BATTERIE
     couleur(bloc("Batterie de référence 110 × 85 × 25", (DECALAGE_BATTERIE_X, 0, pied_batterie + BZ / 2), BATTERIE), (0.83, 0.85, 0.91), 2.2)
+    # Empreintes indicatives du support imprimé et du DevKit V1.
+    # Montage vertical en bout : vérifier le passe-câble et les connecteurs.
+    couleur(bloc("Support ESP32 · encombrement indicatif", (12, 65.8, 33), (61.6, 12, 36)), sombre, 1)
+    couleur(bloc("ESP32 DevKit V1 · volume indicatif", (12, 58.8, 33), (51.5, 4.4, 28.2)), vert, 0.5)
+    couleur(bloc("Module WROOM · volume indicatif", (19, 56.7, 34), (17.5, 2.4, 18)), sombre, 0.3)
+    couleur(bloc("Fiche côté batterie · réserve indicative", (DECALAGE_BATTERIE_X, -62, pied_batterie + 12), (12, 14, 8)), sombre, 1)
     hauteur_sangle = pied_batterie + BZ + 0.5
     axe = DEMI_LARGEUR + 1.55
     couleur(bloc("Sangle auto-agrippante · dessus", (DECALAGE_BATTERIE_X, 0, hauteur_sangle), (2 * axe, SANGLE, 1.0)), vert, 0.4)
@@ -237,7 +244,7 @@ verifie_et_exporte(gabarit, "Gabarit_vis_Diall_3013BD.stl")
 scene_montage = bpy.data.scenes.new("02 · Montage indicatif dans la boîte")
 bpy.context.window.scene = scene_montage
 montage(support)
-camera_et_apercu(scene_montage, (0, 0, 22), (0.40, -0.62, 2.2), 230)
+camera_et_apercu(scene_montage, (0, 0, 22), (0.40, -0.48, 2.3), 230)
 scene_montage.render.filepath = "//Batterie_dans_boite.png"
 
 bpy.context.window.scene = scene_piece
