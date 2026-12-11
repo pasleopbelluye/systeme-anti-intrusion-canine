@@ -27,6 +27,6 @@ Le S.A.I.C. simule la réaction d’un chien de garde derrière une porte. Le ra
 
 Commence par tester le son et les mesures BLE sur table. Recommence porte fermée et note la portée, le délai de déclenchement et les faux déclenchements. Le secours UART se teste séparément avec un câble. [Checklist et mesures](fabrication/ESSAIS.md) · [Trouver une panne](fabrication/README.md#dépannage)
 
-La révision BLE v0.3.0 est une version d’essai. L’ancienne version à deux ESP32 reste disponible sous [v0.2.0 ESP-NOW](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/releases/tag/v0.2.0).
+La [révision BLE v0.3.1](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/releases/tag/v0.3.1) ajoute l’armement et le désarmement par le moniteur série, sans Blynk. L’ancienne version à deux ESP32 reste disponible sous [v0.2.0 ESP-NOW](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/releases/tag/v0.2.0).
 
 [Licences et crédits](LICENCES.md)

@@ -12,7 +12,7 @@ Le [croquis ChienBlynk](ChienBlynk/ChienBlynk.ino) tourne sur l’ESP32 du boît
 
 2. Dans **Gestionnaire de cartes**, installe **esp32 par Espressif Systems 3.3.8**. Pour le **DOIT ESP32 DevKit V1** à module **ESP-WROOM-32**, sélectionne le profil Arduino **ESP32 Dev Module**. Dans **Outils → Partition Scheme**, choisis **Huge APP (3MB No OTA/1MB SPIFFS)**. Le profil Arduino nommé DOIT limite la taille à 1,25 Mio, ce qui bloque la compilation quand Blynk est configuré. Le test DAC utilise le GPIO25 de cette puce.
 3. Dans **Gestionnaire de bibliothèques**, installe **NimBLE-Arduino 2.5.2**, **MyLD2410 1.2.8**, **Blynk 1.4.0** et **DFRobotDFPlayerMini 1.0.6**.
-4. Télécharge [le dépôt en ZIP](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/archive/refs/heads/main.zip). Extrais le dossier `firmware/ChienBlynk` en gardant tous ses fichiers ensemble, dont `partitions.csv`. Le croquis utilise une carte à **4 Mo** de flash et une partition d’application de **3 Mo**. Le CSV fourni fixe le découpage de la flash. Le réglage Huge APP fixe aussi la limite de taille que vérifie Arduino IDE.
+4. Télécharge [l’archive v0.3.1](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/archive/refs/tags/v0.3.1.zip). Extrais le dossier `firmware/ChienBlynk` en gardant tous ses fichiers ensemble, dont `partitions.csv`. Le croquis utilise une carte à **4 Mo** de flash et une partition d’application de **3 Mo**. Le CSV fourni fixe le découpage de la flash. Le réglage Huge APP fixe aussi la limite de taille que vérifie Arduino IDE.
 5. Avec l’alimentation externe de l’ESP32 débranchée, branche un câble USB de données. Sélectionne le port qui apparaît dans **Outils → Port** et ouvre `ChienBlynk.ino`. Lance **Vérifier**, puis **Téléverser**. Ouvre le moniteur série à **115200 bauds**.
 
 [Guide Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html#installing-using-arduino-ide) · [Sélectionner le port dans Arduino IDE](https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE)
@@ -27,12 +27,16 @@ Le code démarre avec un rayon de **250 cm**, les seuils d’énergie **45/100**
 
 | Commande série | Action |
 | --- | --- |
+| `a` | Armer le déclenchement automatique |
+| `x` | Désarmer et arrêter la scène automatique en cours |
 | `d` | Diagnostiquer les mesures radar et le lien BLE ou UART |
 | `1`, `2`, `3` | Lancer les pistes manuelles de la microSD |
 | `0` | Arrêter la lecture en cours |
 | `+`, `-` | Modifier le volume |
 | `r` | Redémarrer le DFPlayer et relancer sa détection |
 | `t` | Tester l’extrait intégré via le DAC GPIO25. Le test est distinct de la sortie du DFPlayer. |
+
+À **115200 bauds**, l’ESP32 confirme l’état dans le moniteur série, même si tu renvoies la même commande. L’armement série et Blynk utilisent le même état. Il est enregistré après environ deux secondes sans modification des réglages et affiché au redémarrage. Pour arrêter une piste manuelle, utilise `0`.
 
 ## Activer Blynk
 

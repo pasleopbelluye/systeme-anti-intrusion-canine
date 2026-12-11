@@ -40,7 +40,7 @@ Effectue le câblage hors tension. Vérifie le 5 V aux modules avant de lancer l
 | DAC_L et GND du DFPlayer | Entrée analogique de l’ampli et masse signal |
 | OUT+ et OUT− de l’ampli | Deux bornes du haut-parleur. Les deux fils restent isolés de la masse. |
 
-Le **GPIO25** sert au diagnostic DAC `t`. Pour l’écouter, utiliser une entrée audio adaptée au signal du DAC. Le haut-parleur de 4 Ω reste raccordé à l’amplificateur. Le boîtier utilise l’armement Blynk ou l’état mémorisé par le firmware.
+Le **GPIO25** sert au diagnostic DAC `t`. Pour l’écouter, utiliser une entrée audio adaptée au signal du DAC. Le haut-parleur de 4 Ω reste raccordé à l’amplificateur. Le moniteur série permet d’armer avec `a` et de désarmer avec `x` sans Blynk. L’état est mémorisé par le firmware.
 
 ### Secours UART
 
@@ -50,7 +50,7 @@ Pour un essai filaire de proximité, relie **TX du radar → GPIO27/RX** et **RX
 
 1. Prépare [la microSD FAT32 et ses quinze pistes](audio/README.md).
 2. Installe et configure [le programme ChienBlynk](../firmware/README.md). Pour le premier test BLE, laisse le secours UART débranché.
-3. Vérifie une lecture manuelle à faible volume avec `1` au moniteur série, puis utilise `d` pour identifier les mesures BLE. En zone libre, réalise une approche et vérifie le déclenchement dans la [checklist](ESSAIS.md#essai-sur-table).
+3. Vérifie une lecture manuelle à faible volume avec `1` au moniteur série, puis utilise `d` pour identifier les mesures BLE. Arme avec `a`, attends une zone libre, réalise une approche et vérifie le déclenchement dans la [checklist](ESSAIS.md#essai-sur-table).
 
 ### Régler le radar
 
@@ -72,7 +72,7 @@ Le tiroir reçoit la protoboard **120 × 80 mm** et ses modules audio. La Diall 
 | --- | --- |
 | Aucun radar BLE trouvé | Mesure le 5 V au radar, vérifie le nom complet et le mot de passe dans le fichier local, puis ferme l’application du téléphone. Rapproche le radar et l’ESP32 et tape `d`. |
 | Radar connecté, cible filtrée | Avec `d`, relève la distance, le type de cible et son énergie. Vérifie le rayon et les seuils. Essaie la même approche couvercle ouvert puis fermé. |
-| Présence confirmée, aucun son | Essaie la piste `1` à faible volume. Vérifie le message DFPlayer, les fils RX/TX, la présence de 15 pistes et le chemin `mp3/0004.mp3` à `mp3/0015.mp3`. |
+| Présence confirmée, aucun son | Vérifie l’état d’armement avec `a`, puis essaie la piste `1` à faible volume. Vérifie le message DFPlayer, les fils RX/TX, la présence de 15 pistes et le chemin `mp3/0004.mp3` à `mp3/0015.mp3`. |
 | Le son grésille ou l’ESP32 redémarre | Réduis le volume et mesure les rails 12 V et 5 V pendant la lecture. Vérifie masses et connecteurs. |
 | Blynk reste hors ligne | Vérifie la configuration locale, le Wi-Fi et l’état indiqué au moniteur série. Essaie d’abord la détection et le son en local. |
 | Perte de mesure | Tape `d`, rapproche les boîtiers et observe la reprise BLE. Pour tester le secours, vérifie le câblage UART et la masse commune. |

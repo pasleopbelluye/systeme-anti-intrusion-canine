@@ -522,6 +522,8 @@ void setup() {
   lastPlayerWarningAt = millis() - PLAYER_WARNING_INTERVAL_MS;
   logActivity("ChienBlynk demarre");
   restoreSettings();
+  logActivity(settings.armed ? "Radar arme au demarrage" : "Radar desarme au demarrage");
+  Serial.println("Commandes locales : a pour armer, x pour desarmer.");
   if (preferencesAvailable) {
     const uint16_t history = preferences.getUShort("auto-last", 0);
     lastAutomaticStart = uint8_t(history);
@@ -568,6 +570,13 @@ void loop() {
   const char command = Serial.read();
   if (command == 'd') {
     printRadarStatus();
+  } else if (command == 'a' || command == 'x') {
+    const bool armed = command == 'a';
+    if (bool(settings.armed) == armed) {
+      Serial.println(armed ? "Radar deja arme" : "Radar deja desarme");
+    } else {
+      setArmed(armed);
+    }
   } else if (command == 't') {
     playLocalBark();
   } else if (command == 'r') {
