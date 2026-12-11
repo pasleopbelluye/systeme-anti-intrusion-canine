@@ -2,17 +2,16 @@
 
 [Accueil](../../README.md) · [Câblage](../README.md#câblage) · [Pièces 3D](#fichiers-3d) · [Galerie](#galerie-3d) · [Dépannage](../README.md#dépannage)
 
-**Deux modules**. La coque intérieure reçoit un tiroir équipé d’une plaque de prototypage de 120 × 80 mm. La boîte extérieure abrite le radar vertical, l’ESP32 émetteur et la batterie.
+**Deux modules**. La coque intérieure reçoit un tiroir équipé d’une plaque de prototypage de 120 × 80 mm. La boîte extérieure abrite le radar BLE vertical et sa batterie.
 
 ## Fichiers 3D
 
-[Télécharger tous les STL dans un ZIP](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/releases/download/v0.2.0/SAIC-STL-v0.2.0.zip) · [Page de la version 0.2.0](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/releases/tag/v0.2.0)
+[Télécharger tous les STL dans un ZIP](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/releases/download/v0.3.0/SAIC-STL-v0.3.0.zip) · [Version ESP-NOW antérieure](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/releases/tag/v0.2.0)
 
 | Fichier | Usage |
 | --- | --- |
-| [Assemblage Blender](SAIC_Protoboard_120x80_Radar_Diall.blend) | Scène audio, implantation radar antérieure et scène du radar avec le berceau vissé, à l’échelle millimétrique |
+| [Assemblage Blender](SAIC_Protoboard_120x80_Radar_Diall.blend) | Scène audio et scène du radar BLE sur batterie, à l’échelle millimétrique |
 | [Tiroir 120 × 80 mm](Tiroir_120x80_D11.stl) | Pièce à imprimer pour monter la protoboard dans la coque audio |
-| [Support ESP32 Diall](Support_ESP32_Diall.stl) | Pièce à imprimer pour le DevKit V1 extérieur |
 | [Support de batterie vissé](support-batterie/Support_batterie_Diall_3013BD_V1.stl) et [gabarit des vis](support-batterie/Gabarit_vis_Diall_3013BD.stl) | Prototype pour la Diall 3013BD. Essaie le gabarit sur les bossages avant d’imprimer le support. |
 | [Berceau radar vertical](Berceau_Radar_Vertical.stl) | Réutiliser la pièce existante ou imprimer ce STL pour une nouvelle installation |
 | [Coque audio](Corps_Principal.stl) et [grille du haut-parleur](Grille_HP.stl) | À reprendre pour fabriquer l’enceinte audio |
@@ -27,11 +26,10 @@
 
 ## Monter le radar extérieur
 
-![Nouvelle implantation indicative avec le support de batterie vissé, le radar et le volume de l’ESP32](support-batterie/Batterie_dans_boite.png)
+![Nouvelle implantation indicative avec le support de batterie vissé, le radar et le câble 5 V](support-batterie/Batterie_dans_boite.png)
 
 - **Boîte Diall 3013BD, 135 × 160 × 65 mm** — Place le berceau radar verticalement contre une paroi latérale. Vérifie la détection dans la zone visée, avec le couvercle fermé.
-- **ESP32 DevKit V1 à 30 broches** — Fixe la carte sur les entretoises, aux entraxes de **46,4 × 23,1 mm**. La semelle peut être montée en bout avec des cales adaptées. Le rendu indique l’encombrement approximatif. Vérifie que le support, les passe-câbles et les fiches de la carte se dégagent.
-- **Batterie d’environ 110 × 85 × 25 mm** — Le support vissé est un prototype prévu pour deux bossages centraux. Une sangle de 15 mm retient la batterie. Utilise le gabarit pour vérifier l’entraxe et la visserie, puis contrôle le passage du câble et la place restante avec le radar et l’ESP32. [Guide du support de batterie](support-batterie/README.md) · [Câblage du module extérieur](../ALIMENTATION.md#module-radar-ext%C3%A9rieur-sur-batterie)
+- **Batterie d’environ 110 × 85 × 25 mm** — Le support vissé est un prototype prévu pour deux bossages centraux. Une sangle de 15 mm retient la batterie. Utilise le gabarit pour vérifier l’entraxe et la visserie, puis contrôle le passage du câble et le dégagement au niveau du radar et du couvercle. [Guide du support de batterie](support-batterie/README.md) · [Câblage du module extérieur](../ALIMENTATION.md#module-radar-ext%C3%A9rieur-sur-batterie)
 
 ## Galerie 3D
 
@@ -48,15 +46,6 @@ Clique sur un rendu pour le voir en grand.
 
 *Façade arrière. Le perçage Ø11 mm et les quatre encoches de fixation sont visibles sur ce plan.*
 
-### Module radar · implantation antérieure
-
-Ces vues documentent la disposition avant l’ajout du berceau vissé.
-
-| Boîte ouverte de face | Vue éclatée avec couvercle déposé |
-| --- | --- |
-| [![Boîte Diall ouverte avec radar vertical à gauche, ESP32 en haut et batterie en bas](galerie/radar-face-ouverte.webp)](galerie/radar-face-ouverte.webp) | [![Vue éclatée montrant la boîte, le couvercle, la batterie et le support ESP32](galerie/radar-vue-eclatee.webp)](galerie/radar-vue-eclatee.webp) |
-| Le radar se fixe contre la paroi latérale. | La batterie et le support ESP32 sont écartés pour montrer leur emplacement. |
-
 ### Module radar · berceau vissé
 
 | Support seul | Implantation indicative dans la boîte |
@@ -71,10 +60,12 @@ Importe les STL en millimètres, à 100 %. Pour la Bambu Lab A1, le profil de d�
 
 | Pièce | Orientation de départ | État publié |
 | --- | --- | --- |
-| Tiroir et support ESP32 | Semelle à plat sur le plateau | Tranchage réalisé dans Bambu Studio en PLA noir. Vérifier la révision de tes pièces avant montage. |
+| Tiroir audio | Semelle à plat sur le plateau | Tranchage réalisé dans Bambu Studio en PLA noir. Vérifier la révision de tes pièces avant montage. |
 | Gabarit et berceau batterie | Semelle à plat. Commencer par le gabarit. | STL contrôlés. Tranchage et ajustement à vérifier sur la boîte. |
 | Grille du haut-parleur | Face ajourée à plat | Contrôler que les ajours restent ouverts dans l’aperçu du trancheur. |
 | Coque audio | Examiner d’abord l’orientation ouverture vers le haut et les zones en surplomb | Vérifier les supports et l’aspect en fonction du sens retenu. |
 | Berceau radar | Poser la grande face plane sur le plateau | Le projet réemploie le berceau existant. Vérifier l’ajustement si tu réimprimes ce STL. |
 
 [Essais mécaniques et électriques à consigner](../ESSAIS.md)
+
+Le [support de l’ancien ESP32 extérieur](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/blob/v0.2.0/fabrication/revision-120x80/Support_ESP32_Diall.stl) se trouve dans la version ESP-NOW.

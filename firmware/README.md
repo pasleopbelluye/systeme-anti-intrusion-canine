@@ -1,47 +1,52 @@
-# Programmer le S.A.I.C.
+# Programmer le S.A.I.C. Bluetooth
 
-| Programme | Carte | Rôle |
-| --- | --- | --- |
-| [SAIC_Etabli.ino](SAIC_Etabli/SAIC_Etabli.ino) | ESP32 unique | Vérifie la chaîne filaire et la lecture MP3 |
-| [SAIC_Radar.ino](SAIC_Radar/SAIC_Radar.ino) | ESP32 extérieur | Lit la sortie OUT du radar sur GPIO27 et transmet son état |
-| [SAIC_Audio.ino](SAIC_Audio/SAIC_Audio.ino) | ESP32 intérieur | Reçoit l’état et commande la lecture si l’interrupteur est armé |
+Le [croquis ChienBlynk](ChienBlynk/ChienBlynk.ino) tourne sur l’ESP32 du boîtier audio. Il lit les mesures du radar extérieur directement en Bluetooth Low Energy (BLE). Il peut aussi utiliser la liaison UART filaire quand elle est raccordée et que les mesures BLE ne sont plus récentes. Le Wi-Fi de l’ESP32 sert à Blynk. La détection et la lecture automatique peuvent fonctionner en local.
 
-## Préparer Arduino IDE
+## Installer Arduino IDE
 
-1. Installe [Arduino IDE 2](https://www.arduino.cc/en/software/) et ouvre **Fichier → Préférences** sous Windows ou Linux, ou **Arduino IDE → Settings** sous macOS.
-2. Dans **URL de gestionnaire de cartes supplémentaires** (*Additional Boards Manager URLs*), clique sur le bouton à droite du champ. Ajoute cette adresse sur une nouvelle ligne en conservant les adresses déjà saisies, puis valide la liste et les préférences.
+1. Installe [Arduino IDE 2](https://www.arduino.cc/en/software/). Dans **Fichier → Préférences** (Windows/Linux) ou **Arduino IDE → Settings** (macOS), ajoute cet index dans **URL de gestionnaire de cartes supplémentaires**, sur sa propre ligne, puis valide la liste et les préférences.
 
    ```text
    https://espressif.github.io/arduino-esp32/package_esp32_index.json
    ```
 
-3. Ouvre **Outils → Type de carte → Gestionnaire de cartes** ou utilise l’icône des cartes dans la barre latérale. Recherche `esp32`, sélectionne **esp32 par Espressif Systems** et installe **3.3.8**, la version utilisée pour la compilation du S.A.I.C.
-4. Dans le **Gestionnaire de bibliothèques**, installe **DFRobotDFPlayerMini 1.0.6**. Télécharge [le dépôt en ZIP](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/archive/refs/heads/main.zip) et extrais-le. Copie le dossier `firmware/libraries/SAICCommun` dans le dossier `libraries` du carnet de croquis indiqué dans les préférences Arduino IDE. Crée ce dossier au besoin et relance l’IDE.
-5. Ouvre le fichier `.ino` dans son dossier. Branche une carte avec un **câble USB de données**, sélectionne **DOIT ESP32 DEVKIT V1**, puis son port dans le sélecteur de cartes ou dans **Outils → Port**. Si tu as un doute, débranche puis rebranche la carte pour repérer le port qui apparaît. Clique sur **Vérifier**, puis **Téléverser**.
-6. Prépare [la microSD et ses deux pistes](../fabrication/audio/README.md), puis commence par le [test filaire](../fabrication/README.md#c%C3%A2blage). Ouvre le moniteur série à **115200 bauds**. Si tu as manqué le message de démarrage, redémarre la carte avec son bouton **EN** ou **RESET**.
+2. Dans **Gestionnaire de cartes**, installe **esp32 par Espressif Systems 3.3.8**. Pour le **DOIT ESP32 DevKit V1** à module **ESP-WROOM-32**, sélectionne le profil Arduino **ESP32 Dev Module**. Dans **Outils → Partition Scheme**, choisis **Huge APP (3MB No OTA/1MB SPIFFS)**. Le profil Arduino nommé DOIT limite la taille à 1,25 Mio, ce qui bloque la compilation quand Blynk est configuré. Le test DAC utilise le GPIO25 de cette puce.
+3. Dans **Gestionnaire de bibliothèques**, installe **NimBLE-Arduino 2.5.2**, **MyLD2410 1.2.8**, **Blynk 1.4.0** et **DFRobotDFPlayerMini 1.0.6**.
+4. Télécharge [le dépôt en ZIP](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/archive/refs/heads/main.zip). Extrais le dossier `firmware/ChienBlynk` en gardant tous ses fichiers ensemble, dont `partitions.csv`. Le croquis utilise une carte à **4 Mo** de flash et une partition d’application de **3 Mo**. Le CSV fourni fixe le découpage de la flash. Le réglage Huge APP fixe aussi la limite de taille que vérifie Arduino IDE.
+5. Avec l’alimentation externe de l’ESP32 débranchée, branche un câble USB de données. Sélectionne le port qui apparaît dans **Outils → Port** et ouvre `ChienBlynk.ino`. Lance **Vérifier**, puis **Téléverser**. Ouvre le moniteur série à **115200 bauds**.
 
-[Installation Arduino-ESP32 par Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html#installing-using-arduino-ide) · [Sélectionner la carte et le port dans Arduino IDE](https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE)
+[Guide Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html#installing-using-arduino-ide) · [Sélectionner le port dans Arduino IDE](https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE)
 
-## Appairer les deux cartes
+## Configurer le radar BLE
 
-1. Carte par carte, téléverse `SAIC_Radar` et `SAIC_Audio` par USB, sans autre alimentation. Ouvre le moniteur série et relève la ligne `MAC station` au redémarrage. Cette première compilation permet de récupérer les adresses.
-2. Dans le dossier `firmware`, lance la commande ci-dessous avec Python 3. Remplace les deux adresses d’exemple par les adresses affichées. Le script crée deux fichiers `radio_privee.h` avec des clés aléatoires. Sous Windows, si `python3` est introuvable, essaie la même commande avec `py -3`. Garde les fichiers générés sur ton ordinateur.
+Alimente le LD2410C en 5 V et relève son **nom BLE complet** dans HLKRadarTools sur ton téléphone. Ferme l’application après le relevé pour libérer la connexion. Copie `RadarSecrets.example.h` sous le nom `RadarSecrets.h`, renseigne `RADAR_BLE_NAME` et le mot de passe du radar s’il diffère de celui d’usine, puis téléverse le croquis. Garde ce fichier dans ta copie locale. Avec le nom vide, le Bluetooth reste désactivé et le secours UART reste disponible.
 
-   ```text
-   python3 configurer_radio.py --radar 02:00:00:00:00:01 --audio 02:00:00:00:00:02
-   ```
+Prépare ensuite la [carte microSD de test](../fabrication/audio/README.md) et suis les [essais sur table](../fabrication/ESSAIS.md#essai-sur-table). Pour le premier essai BLE, laisse les deux lignes UART du radar débranchées. Au moniteur série, `d` doit indiquer des trames **BLE** et afficher distances et énergies des cibles mobiles et immobiles.
 
-3. Téléverse à nouveau les deux programmes. Les deux cartes utilisent le canal 6 et une liaison directe ESP-NOW chiffrée, sans routeur. Pour refaire l’appairage ou choisir un autre canal, relance le script avec `--renouveler`, éventuellement `--canal`, puis reprogramme les deux cartes.
-4. Sur table et interrupteur ouvert, vérifie que le récepteur affiche d’abord `DFPlayer pret`, puis `Liaison radio etablie`. Attends `Zone libre`, ferme l’interrupteur sur GPIO26 et approche. Suis ensuite la [checklist des essais sur table](../fabrication/ESSAIS.md#essai-sur-table) et, en cas de panne, le [diagnostic en trois étapes](../fabrication/README.md#d%C3%A9pannage).
+Le code démarre avec un rayon de **250 cm**, les seuils d’énergie **45/100** (mobile) et **60/100** (immobile), et confirme une cible au bout d’environ **400 ms** ou **2 s**, selon son état. Après environ **1,5 s** sans mesure BLE, il peut utiliser l’UART si celui-ci fournit des trames. La présence prolongée peut déclencher une nouvelle scène si la lecture est terminée et que le délai de répétition est écoulé. Une répétition réglée à zéro la désactive. Les réglages Blynk sont mémorisés par l’ESP32.
 
-Le radar transmet chaque changement et renvoie son état environ toutes les 400 ms. La carte audio ne lance qu’une piste par nouvelle présence détectée quand elle est armée. Une zone déjà occupée au rétablissement du lien doit d’abord se libérer. Le désarmement coupe la lecture. Au bout d’environ 1,8 s sans état valide, le récepteur signale la perte de liaison et arrête la piste.
+| Commande série | Action |
+| --- | --- |
+| `d` | Diagnostiquer les mesures radar et le lien BLE ou UART |
+| `1`, `2`, `3` | Lancer les pistes manuelles de la microSD |
+| `0` | Arrêter la lecture en cours |
+| `+`, `-` | Modifier le volume |
+| `r` | Redémarrer le DFPlayer et relancer sa détection |
+| `t` | Tester l’extrait intégré via le DAC GPIO25. Le test est distinct de la sortie du DFPlayer. |
 
-Pour vérifier les versions en ligne de commande avec Arduino CLI, depuis `firmware` après installation du paquet ESP32 et de la bibliothèque DFPlayer :
+## Activer Blynk
 
-```sh
-arduino-cli compile --fqbn esp32:esp32:esp32doit-devkit-v1 --libraries libraries SAIC_Etabli
-arduino-cli compile --fqbn esp32:esp32:esp32doit-devkit-v1 --libraries libraries SAIC_Radar
-arduino-cli compile --fqbn esp32:esp32:esp32doit-devkit-v1 --libraries libraries SAIC_Audio
-```
+Crée un modèle Blynk pour un ESP32 en Wi-Fi et un appareil dérivé. Copie `BlynkSecrets.example.h` sous le nom `BlynkSecrets.h`. Renseigne ton identifiant et nom de modèle, le jeton de l’appareil et tes paramètres Wi-Fi, puis téléverse la carte. Conserve ce fichier en local. Avec les valeurs d’exemple, la connexion au cloud reste désactivée.
 
-Les résultats de compilation et les [essais sur le montage physique](../fabrication/ESSAIS.md) sont documentés séparément. [Référence ESP-NOW d’Espressif](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/network/esp_now.html)
+| Broches virtuelles | Type et usage |
+| --- | --- |
+| V0, V1 | Entiers. Armement 0/1 et volume 0–30. |
+| V3–V6 | Entiers 0/1, boutons momentanés. Jouer les pistes 1, 2 et 3, puis arrêter. |
+| V7, V8 | Entiers lus en sortie. Présence 0/1 et piste manuelle 0–3. |
+| V9, V10 | Entiers. Rayon 50–600 cm et répétition 0–120 s. |
+| V11, V12 | Entiers 0–100. Seuils d’énergie mobile et immobile. |
+| V13, V14 | Chaînes lues en sortie. État du radar et du lecteur, puis journal d’activité. |
+
+Crée l’événement `presence_detectee` et active les notifications si souhaité. Le firmware limite leur fréquence à une notification par tranche de 15 minutes quand il est connecté. [Datastreams Blynk](https://docs.blynk.io/en/blynk.console/templates/datastreams)
+
+Le [firmware ESP-NOW à deux ESP32](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/tree/v0.2.0/firmware) est disponible dans la version antérieure.

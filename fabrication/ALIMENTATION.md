@@ -1,33 +1,27 @@
 # Alimenter les deux boîtiers
 
-[Guide de fabrication](README.md) · [Programmer les ESP32](../firmware/README.md) · [Essais à faire](ESSAIS.md)
+[Fabrication](README.md) · [Configuration du radar](../firmware/README.md#configurer-le-radar-ble) · [Mesures à relever](ESSAIS.md#mesures-%C3%A0-transmettre)
 
 ## Module radar extérieur sur batterie
 
-Le montage de référence proposé utilise une **batterie externe USB avec sortie fixe 5 V CC**, capable de fournir au moins 1 A en continu et de rester allumée avec le radar et l’ESP32 alimentés sans présence détectée. Le support a été dessiné pour un bloc d’environ **110 × 85 × 25 mm**. La marque, le modèle, la capacité et le connecteur de la batterie réellement utilisée restent à relever sur son étiquette. Vérifie aussi la place prise par la fiche branchée. Pour documenter une référence compatible, reporte les informations de l’étiquette et les tensions mesurées pendant les essais dans le [tableau des mesures](ESSAIS.md#mesures-%C3%A0-transmettre).
+Le LD2410C reçoit son alimentation 5 V de la batterie. Ses mesures passent directement en BLE vers l’ESP32 intérieur. En BLE, le radar et le boîtier audio ont chacun leur alimentation et leur masse locale.
 
 ```text
-Batterie USB 5 V fixe
-   │
-   ├── +5 V via adaptateur USB à bornes ─┬── VCC 5 V du radar LD2410C
-   │                                    └── Entrée 5 V/VIN du DevKit V1
-   └── GND ────────────────────────────┬── GND du radar
-                                        └── GND de l’ESP32 extérieur
+Batterie USB 5 V régulée
+   +5 V via adaptateur USB à bornes ─────► VCC du HLK-LD2410C
+   GND ─────────────────────────────────► GND du HLK-LD2410C
 
-Radar OUT (logique 3,3 V) ────────────────── GPIO27 de l’ESP32 extérieur
-ESP32 extérieur ── ESP-NOW ──► ESP32 intérieur
+HLK-LD2410C  ── mesures BLE ──►  ESP32 dans le boîtier audio
 ```
 
-- **Sortie batterie.** Prends un adaptateur USB à bornes prévu pour sortir du 5 V, par exemple depuis une sortie USB-A 5 V. Vérifie les bornes au multimètre. Les couleurs de fils ne suffisent pas à identifier la polarité. Aucune cellule nue ni sortie 9, 12 ou 19 V ne se branche sur ce schéma.
-- **Entrée de l’ESP32.** Sur le DevKit V1, vérifie avec la sérigraphie et la fiche de ta révision que la broche 5 V/VIN est bien une entrée pour 5 V régulés. La broche 3V3 est réservée au rail 3,3 V. Débranche la batterie avant de connecter l’USB de programmation.
-- **Premier allumage.** Avec les cartes débranchées, mesure le 5 V et confirme la polarité. Raccorde ensuite le radar et l’ESP32 hors tension. Mesure à nouveau le 5 V au radar et à l’ESP32 pendant l’émission radio, puis vérifie que la batterie ne se coupe pas en l’absence de mouvement. Charge la batterie séparément en suivant les consignes du fabricant.
+Le fabricant du radar demande une alimentation pouvant fournir plus de **200 mA** au module. Choisis une sortie USB fixe **5 V** qui reste active sous la charge réelle du radar seul. Certains blocs se coupent à faible charge. Vérifie la polarité avant de brancher et mesure aux bornes du radar après branchement. Vérifie la continuité d’alimentation en zone libre et pendant les essais BLE. [Fiche technique Hi-Link](https://atta.szlcsc.com/upload/public/pdf/source/20240914/B05FAB673DEA8E2DA4942DF421E9CC23.pdf#page=8)
 
-Le radar LD2410C est prévu pour 5 V. Son fabricant demande une source capable de fournir plus de 200 mA pour le radar seul. Le seuil de 1 A ci-dessus est une marge de dimensionnement pour le module entier. [Fiche technique Hi-Link](https://atta.szlcsc.com/upload/public/pdf/source/20240914/B05FAB673DEA8E2DA4942DF421E9CC23.pdf#page=8)
+La référence, la capacité et la fiche de la batterie réellement utilisée restent à relever. La CAO représente un bloc d’environ **110 × 85 × 25 mm**. Contrôle son encombrement avec la fiche branchée et charge la batterie séparément selon les consignes du fabricant. [Berceau et gabarit](revision-120x80/support-batterie/README.md)
 
-## Module audio intérieur sur secteur basse tension
+## Module audio intérieur
 
-Le guide de référence utilise un bloc fermé **12 V CC / 3 A**. Le bloc alimente l’ampli et l’entrée du LM2596S. Règle la sortie du LM2596S à 5 V, cartes débranchées, puis raccorde le DFPlayer et l’ESP32 intérieur. Mesure l’alimentation réelle si tu reprends un autre bloc. Les deux boîtiers radio sont alimentés séparément. Chacun a sa masse locale commune à ses propres cartes.
+Le câblage de référence utilise un bloc fermé **12 V CC / 3 A** pour alimenter l’amplificateur et l’entrée du LM2596S. Vérifie la tension et la polarité indiquées sur ton bloc avant de reprendre ce schéma. Avec les cartes débranchées, règle ou contrôle la sortie du LM2596S à 5 V. Raccorde ensuite le DFPlayer et l’entrée 5 V/VIN de l’ESP32 si la révision de ta carte accepte bien 5 V sur cette broche. Pour programmer l’ESP32 par USB, débranche son autre alimentation 5 V. Les masses basse tension du module audio sont communes.
 
 ## Passage arrière du tiroir
 
-Le perçage arrière du tiroir était prévu pour le câble ou l’embase d’alimentation du radar **dans la variante filaire**. Vérifie le diamètre de la pièce choisie avant de la monter. Avec le radar extérieur alimenté par batterie, ce passage ne joue aucun rôle dans la liaison entre boîtiers. L’emplacement de l’arrivée 12 V audio, la référence de son embase et les cotes du passage restent à relever sur la coque utilisée. Avant de modifier la coque, repère à blanc un trajet qui laisse le tiroir coulisser et garde les fils à l’écart de ses arêtes. Relève le diamètre ou la largeur du passage, l’épaisseur de la paroi et la place de la fiche branchée. Note aussi la tension et la polarité du bloc réellement utilisé.
+Le passage **Ø11 mm** était prévu pour le câble ou l’embase d’alimentation du radar en version filaire. En BLE, le radar est alimenté dans la boîte Diall. Relève le trajet de l’alimentation intérieure sur la coque et vérifie que le tiroir coulisse sans pincer la fiche ni les fils. Pour le secours UART, voir le [câblage et la masse commune](README.md#secours-uart).

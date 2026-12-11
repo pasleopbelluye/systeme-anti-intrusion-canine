@@ -213,12 +213,25 @@ def montage(support):
     copie.location.z += HAUTEUR_BOSSAGES_ESTIMEE
     pied_batterie = HAUTEUR_BOSSAGES_ESTIMEE + PLAN_APPUI_BATTERIE
     couleur(bloc("Batterie de référence 110 × 85 × 25", (DECALAGE_BATTERIE_X, 0, pied_batterie + BZ / 2), BATTERIE), (0.83, 0.85, 0.91), 2.2)
-    # Empreintes indicatives du support imprimé et du DevKit V1.
-    # Montage vertical en bout : vérifier le passe-câble et les connecteurs.
-    couleur(bloc("Support ESP32 · encombrement indicatif", (12, 65.8, 33), (61.6, 12, 36)), sombre, 1)
-    couleur(bloc("ESP32 DevKit V1 · volume indicatif", (12, 58.8, 33), (51.5, 4.4, 28.2)), vert, 0.5)
-    couleur(bloc("Module WROOM · volume indicatif", (19, 56.7, 34), (17.5, 2.4, 18)), sombre, 0.3)
     couleur(bloc("Fiche côté batterie · réserve indicative", (DECALAGE_BATTERIE_X, -62, pied_batterie + 12), (12, 14, 8)), sombre, 1)
+    # Trajet indicatif du câble 5 V entre la fiche et le radar.
+    faisceau = bpy.data.curves.new("Trajet indicatif 5 V", type='CURVE')
+    faisceau.dimensions = '3D'
+    faisceau.bevel_depth = 1.15
+    trace = faisceau.splines.new('BEZIER')
+    trajet = [
+        (DECALAGE_BATTERIE_X, -68, pied_batterie + 12),
+        (-24, -67, 25), (-43, -53, 25), (-53, -29, 22), (-53, 9, 25), (-54, 15, 25),
+    ]
+    trace.bezier_points.add(len(trajet) - 1)
+    for point, position in zip(trace.bezier_points, trajet):
+        point.co = position
+        point.handle_left_type = 'AUTO'
+        point.handle_right_type = 'AUTO'
+    cable = bpy.data.objects.new("Câble 5 V du radar · trajet indicatif", faisceau)
+    bpy.context.collection.objects.link(cable)
+    couleur(cable, (0.62, 0.21, 0.035))
+
     hauteur_sangle = pied_batterie + BZ + 0.5
     axe = DEMI_LARGEUR + 1.55
     couleur(bloc("Sangle auto-agrippante · dessus", (DECALAGE_BATTERIE_X, 0, hauteur_sangle), (2 * axe, SANGLE, 1.0)), vert, 0.4)
@@ -241,7 +254,7 @@ gabarit = bloc("Gabarit des deux fixations au fond", (0, 0, 1.15), (19, BORD_EMB
 percages(gabarit)
 verifie_et_exporte(gabarit, "Gabarit_vis_Diall_3013BD.stl")
 
-scene_montage = bpy.data.scenes.new("02 · Montage indicatif dans la boîte")
+scene_montage = bpy.data.scenes.new("02 · Radar BLE sur batterie")
 bpy.context.window.scene = scene_montage
 montage(support)
 camera_et_apercu(scene_montage, (0, 0, 22), (0.40, -0.48, 2.3), 230)
