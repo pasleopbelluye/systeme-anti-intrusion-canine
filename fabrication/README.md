@@ -1,6 +1,6 @@
 # Fabriquer et réparer le S.A.I.C.
 
-[Accueil](../README.md) · [🔧 Matériel](#matériel) · [🔌 Câblage](#câblage) · [📐 Boîtier 3D](#boîtier-3d) · [✅ Essais](ESSAIS.md) · [🧰 Dépannage](#dépannage)
+[Accueil](../README.md) · [🔧 Matériel](#matériel) · [🔌 Câblage](#câblage) · [📐 Boîtier 3D](#boîtier-3d) · [🏷️ Étiquette](#étiquette-du-boîtier) · [✅ Essais](ESSAIS.md) · [🧰 Dépannage](#dépannage)
 
 Le radar est alimenté sur batterie dehors. L’ESP32 dans le boîtier audio reçoit ses mesures en Bluetooth Low Energy et décide quand lancer une scène. Blynk permet de commander et de surveiller l’appareil par Wi-Fi quand il est configuré.
 
@@ -63,6 +63,14 @@ Le tiroir reçoit la protoboard **120 × 80 mm** et ses modules audio. La Diall 
 ![Animation du tiroir audio coulissant](revision-120x80/galerie/tiroir-coulissant.gif)
 
 [Modèles et montage](revision-120x80/README.md) · [Fixer ou retirer la batterie](revision-120x80/support-batterie/README.md)
+
+## Étiquette du boîtier
+
+![Étiquette S.A.I.C. avec le logo du projet et le QR code du dépôt GitHub](visuels/etiquette-saic.png)
+
+[**Télécharger l’étiquette (PDF A4)**](https://github.com/pasleopbelluye/systeme-anti-intrusion-canine/raw/refs/heads/main/fabrication/visuels/etiquette-saic-a4.pdf)
+
+Imprime le PDF sur une feuille **A4 en taille réelle (100 %)**. Désactive l’option « Ajuster à la page », puis découpe l’étiquette **90 × 45 mm** en suivant les repères et colle-la sur le boîtier.
 
 ## Dépannage
 
